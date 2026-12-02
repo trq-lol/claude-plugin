@@ -1,16 +1,16 @@
 ---
 name: lazarus
-description: This skill should be used when a project uses lol.trq.lazarus, or the user asks to "run Forge 1.8.9 on Java 17", "run Minecraft 1.8.9 on Java 21 or 25", "use LWJGL 3 with 1.8.9", "run 1.8.9 natively on Apple silicon", "support Lazarus in a launcher", or troubleshoot a Lazarus launch or its core renderer.
+description: This skill should be used when a project uses lol.trq.lazarus, or the user asks to "run Forge 1.8.9 on Java 17", "run Forge 1.7.10 on modern Java", "run Minecraft 1.8.9 on Java 21 or 25", "use LWJGL 3 with 1.8.9", "run 1.8.9 natively on Apple silicon", "support Lazarus in a launcher", or troubleshoot a Lazarus launch or its core renderer.
 ---
 
 # lol.trq.lazarus
 
-One jar that runs stock Minecraft Forge 1.8.9 on Java 17, 21 and 25 without changing Minecraft, Forge or mods, with
-optional LWJGL 3 and an OpenGL 4.1 core renderer. LGPL-3.0-or-later.
+One jar that runs stock Minecraft Forge 1.8.9 and 1.7.10 on Java 17, 21 and 25 without changing Minecraft, Forge or
+mods, with optional LWJGL 3 and an OpenGL 4.1 core renderer. LGPL-3.0-or-later.
 
 ## Install
 
-Install Forge 1.8.9 (11.15.1.2318) with its own installer first. Get the jar from
+Install Forge 1.8.9 (11.15.1.2318) or Forge 1.7.10 (10.13.4.1614) with its own installer first. Get the jar from
 [releases](https://github.com/trq-lol/lol.trq.lazarus/releases).
 
 **Official launcher:**
@@ -19,7 +19,7 @@ Install Forge 1.8.9 (11.15.1.2318) with its own installer first. Get the jar fro
 java -jar lol.trq.lazarus-<version>.jar install [--dir <.minecraft>] [--forge <id>] [--lwjgl3]
 ```
 
-Then pick the **Forge 1.8.9 (Lazarus)** profile. Plain Forge keeps working.
+Then pick the **Forge 1.8.9 (Lazarus)** or **Forge 1.7.10 (Lazarus)** profile. Plain Forge keeps working.
 
 **Prism Launcher or MultiMC:** put the jar in the instance's `libraries` folder, save the output of
 `java -jar lol.trq.lazarus-<version>.jar prism` as `lol.trq.lazarus.json`, import it under
@@ -40,7 +40,9 @@ child process. Read the launchers document below before implementing it.
 
 ## Writing a mod that runs on it
 
-- Mods need no changes to load. OptiFine HD U M5 and Mixin 0.7 mods are tested.
+- Mods need no changes to load. Tested: OptiFine HD U M5 and Mixin 0.7 mods on 1.8.9; OptiFine HD U E7 and Mixin 0.7
+  mods on 1.7.10.
+- Forge 1.7.10 needs lol.trq.lazarus 0.5.0 or newer.
 - Do not cast the system class loader to `URLClassLoader`, and do not rely on `SecurityManager`.
 - On LWJGL 3, `Minecraft.displayWidth` is in framebuffer pixels; window points can differ on high-DPI screens.
 - For new rendering code on the core renderer, see lol.trq.helios.
